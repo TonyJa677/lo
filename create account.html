@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RX | Create Account - UAE</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #A3B18A, #D9BF77);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: rgba(139, 94, 60, 0.95);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      color: #fff;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      width: 100%;
+      margin-bottom: 16px;
+      box-sizing: border-box;
+    }
+
+    .submit-button {
+      background-color: #D9BF77;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 8px;
+      color: #333;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .submit-button:hover {
+      background-color: #f1dca7;
+    }
+
+    .error {
+      color: #ffdddd;
+      font-size: 14px;
+      display: none;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Create Your RX Account - 🇦🇪</h1>
+    <div class="error" id="error-msg">❌ Passwords do not match!</div>
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <input type="password" id="confirm-password" placeholder="Confirm Password" required />
+    <button class="submit-button" onclick="createAccount()">Create Account</button>
+  </div>
+
+  <script>
+    function createAccount() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      const errorMsg = document.getElementById('error-msg');
+
+      if (password !== confirmPassword) {
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+      alert(`🎉 Account created for ${email}!`);
+      // 🔒 Here you would send the data to a backend with fetch() or similar
+    }
+  </script>
+</body>
+</html>

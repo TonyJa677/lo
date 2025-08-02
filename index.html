@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RX | Log-In</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #A3B18A, #D9BF77);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .container {
+      text-align: center;
+      background-color: rgba(139, 94, 60, 0.9);
+      padding: 60px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .logo {
+      font-size: 64px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .tagline {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    input[type="password"] {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      width: 100%;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+    }
+
+    .enter-button {
+      background-color: #D9BF77;
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      border-radius: 8px;
+      color: #333;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-weight: bold;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .enter-button:hover {
+      background-color: #f1dca7;
+    }
+
+    .error {
+      margin-top: 15px;
+      color: #ffdddd;
+      font-size: 14px;
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 48px;
+      }
+
+      .tagline {
+        font-size: 16px;
+      }
+
+      .container {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">RX</div>
+    <div class="tagline">Enter your one-time password.</div>
+    <input type="password" id="otp" placeholder="One-Time Password" />
+    <button class="enter-button" onclick="redirectToNextPage()">Enter</button>
+    <div class="error" id="error-msg">❌ Invalid OTP. Please try again.</div>
+    <p style="margin-top: 15px; font-size: 14px; color: #fff;">
+  Didn’t receive your code? 
+  <a href="#" onclick="requestNewOTP()" style="color: #f1dca7; text-decoration: underline;">Request a new OTP</a>
+</p>
+<div class="error" id="success-msg" style="color:#d0ffd0; display:none;">✅ A new OTP has been sent to your email!</div>
+
+  </div>
+  <script>
+function requestNewOTP() {
+  document.getElementById('success-msg').style.display = "block";
+  setTimeout(() => {
+    document.getElementById('success-msg').style.display = "none";
+  }, 4000);
+}
+</script>
+  <script>
+    function redirectToNextPage() {
+      // ✅ For now, skip OTP validation and go to next page
+      window.location.href = "nationality.html";
+    }
+  </script>
+</body>
+</html>
